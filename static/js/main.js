@@ -386,6 +386,9 @@
   // ── Loading overlay ──
   function showLoading(pct, stage, text) {
     $("loading-overlay").classList.add("visible");
+    // The serve animation is SMIL, which ignores the CSS reduced-motion rule, so hold it on its first pose.
+    const serve = document.querySelector(".loading-serve");
+    if (serve && serve.pauseAnimations && window.matchMedia("(prefers-reduced-motion: reduce)").matches) serve.pauseAnimations();
     setLoading(pct, stage, text);
   }
   function setLoading(pct, stage, text) {

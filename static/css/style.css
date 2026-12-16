@@ -181,6 +181,8 @@ section[id] { scroll-margin-top: 56px; }
 .fig-arc    { fill: none; stroke: var(--optic); stroke-width: 1.4; }
 .fig-lead   { stroke: rgba(244,240,231,0.38); stroke-width: 1; fill: none; }
 .fig-dash   { stroke: rgba(244,240,231,0.5); stroke-width: 1; stroke-dasharray: 2 5; fill: none; stroke-linecap: round; }
+.hero-band { stroke: #DDF247; stroke-width: 4.6; stroke-linecap: round; }
+.hero-tail { fill: none; stroke: #DDF247; stroke-width: 3.2; stroke-linecap: round; }
 .fig-rule   { stroke: rgba(244,240,231,0.22); stroke-width: 1; }
 .fig-label  { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.16em; fill: rgba(244,240,231,0.62); }
 .fig-num    { font-family: var(--font-display); font-size: 34px; fill: #F4F0E7; letter-spacing: -0.01em; }
@@ -330,10 +332,23 @@ section[id] { scroll-margin-top: 56px; }
 }
 .loading-overlay.visible { opacity: 1; visibility: visible; }
 .loading-box { width: min(440px, 86vw); text-align: center; }
-.loading-arc { width: 100%; height: auto; margin-bottom: 14px; overflow: visible; }
-.loading-arc .arc { fill: none; stroke: var(--line-2); stroke-width: 1; stroke-dasharray: 3 6; stroke-linecap: round; }
-.loading-arc .ground { stroke: var(--line-2); stroke-width: 1; }
-.loading-arc .ball { fill: var(--optic); stroke: rgba(15,31,25,0.55); stroke-width: 1; }
+.loading-serve { width: min(300px, 70vw); height: auto; margin: 0 auto 10px; overflow: visible; }
+.loading-serve .sv-ground { stroke: var(--line-2); stroke-width: 1; }
+.loading-serve .sv-shadow { fill: rgba(15,31,25,0.10); }
+.loading-serve .sv-limb { fill: none; stroke: var(--ink); stroke-width: 4.6; stroke-linecap: round; stroke-linejoin: round; }
+.loading-serve .sv-far { opacity: 0.5; }
+.loading-serve .sv-head { fill: var(--paper); stroke: var(--ink); stroke-width: 2.8; }
+.loading-serve .sv-band-o { stroke: var(--ink); stroke-width: 6.4; stroke-linecap: round; }
+.loading-serve .sv-band { stroke: var(--optic); stroke-width: 4; stroke-linecap: round; }
+.loading-serve .sv-tail-o { fill: none; stroke: var(--ink); stroke-width: 5.2; stroke-linecap: round; }
+.loading-serve .sv-tail { fill: none; stroke: var(--optic); stroke-width: 3; stroke-linecap: round; }
+.loading-serve .sv-knot { fill: var(--optic); stroke: var(--ink); stroke-width: 1.6; }
+.loading-serve .sv-racket-h { stroke: var(--green); stroke-width: 5; stroke-linecap: round; }
+.loading-serve .sv-racket-t { stroke: var(--ink); stroke-width: 2.4; stroke-linecap: round; }
+.loading-serve .sv-racket { fill: rgba(14,59,46,0.06); stroke: var(--ink); stroke-width: 2.6; }
+.loading-serve .sv-string { fill: none; stroke: var(--ink); stroke-width: 0.8; opacity: 0.45; }
+.loading-serve .sv-ball { fill: var(--optic); stroke: var(--ink); stroke-width: 1.6; }
+.loading-serve .sv-ring { fill: none; stroke: var(--ink); stroke-width: 1.5; }
 .loading-stage { font-family: var(--font-display); font-size: 40px; line-height: 1.05; letter-spacing: -0.01em; }
 .loading-text { font-size: 14.5px; color: var(--ink-2); margin-top: 10px; min-height: 22px; }
 .loading-progress { height: 2px; background: var(--line); margin-top: 28px; border-radius: 2px; overflow: hidden; }

@@ -14,10 +14,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/style.css?v=3" />
+  <link rel="stylesheet" href="/static/css/style.css?v=4" />
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
-  <script src="/static/js/main.js?v=3" defer></script>
+  <script src="/static/js/main.js?v=4" defer></script>
 </head>
 
 <body>
@@ -118,6 +118,17 @@
               <path class="fig-bone draw" pathLength="1" style="--d:0.70s" d="M272 258 L298 200 L313 140"/>
               <path class="fig-bone draw" pathLength="1" style="--d:0.55s" d="M257 271 L258 253"/>
               <circle class="fig-bone draw" pathLength="1" style="--d:0.65s" cx="258" cy="235" r="18"/>
+            </g>
+
+            <!-- headband -->
+            <g class="pop" style="--d:1.0s">
+              <line class="hero-band" x1="241.5" y1="229" x2="274.5" y2="229"/>
+              <g transform="translate(241 229)">
+                <animateTransform attributeName="transform" type="rotate" additive="sum" dur="0.5s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" values="-8;10;-8"/>
+                <path class="hero-tail" d="M0 0 Q-9 -3 -19 3"/>
+                <path class="hero-tail" d="M0 0 Q-8 4 -16 13"/>
+                <circle cx="0" cy="0" r="3.4" fill="#DDF247"/>
+              </g>
             </g>
 
             <!-- angle arcs -->
@@ -524,15 +535,49 @@
   <!-- ── Loading overlay ── -->
   <div class="loading-overlay" id="loading-overlay" role="status" aria-live="polite">
     <div class="loading-box">
-      <svg class="loading-arc" viewBox="0 0 440 150" aria-hidden="true">
-        <line class="ground" x1="10" y1="140" x2="430" y2="140"/>
-        <line class="ground" x1="220" y1="118" x2="220" y2="140"/>
-        <path class="arc" id="loading-path" d="M30 60 Q 190 -10 300 138 Q 360 70 420 96"/>
-        <circle class="ball" r="7">
-          <animateMotion dur="2.4s" repeatCount="indefinite" calcMode="spline" keyTimes="0;1" keySplines="0.4 0 0.6 1"
-            path="M30 60 Q 190 -10 300 138 Q 360 70 420 96" />
-        </circle>
-      </svg>
+      <svg class="loading-serve" viewBox="0 0 340 346" aria-hidden="true">
+      <ellipse class="sv-shadow" cx="150" cy="327" rx="78" ry="5"/>
+      <line class="sv-ground" x1="8" y1="326" x2="332" y2="326"/>
+      <path class="sv-limb sv-far" d="M153 196 L165.5 217.8 L176.4 234.2"><animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="M153 196 L165.5 217.8 L176.4 234.2;M150.7 199.1 L168.6 198.3 L184.2 184.3;M151.4 207.7 L173.3 178 L182.6 151.5;M160.8 164 L173.3 179.6 L165.5 189;M167 176.5 L154.6 199.9 L149.9 220.2;M155.3 200.7 L167 220.2 L176.4 237.3;M153 196 L165.5 217.8 L176.4 234.2"/></path>
+      <path class="sv-limb" d="M152.2 246.7 L144.4 281.8 L134.3 326.2 L145.2 326.2"><animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="M152.2 246.7 L144.4 281.8 L134.3 326.2 L145.2 326.2;M146.8 251.4 L135.1 287.2 L132.7 326.2 L143.6 326.2;M146 261.5 L129.6 293.5 L132.7 326.2 L143.6 326.2;M153 220.2 L145.2 268.5 L132.7 318.4 L143.6 318.4;M159.2 226.4 L149.9 274.8 L135.8 316.9 L146.8 316.9;M153 250.6 L145.2 284.1 L135.1 326.2 L146 326.2;M152.2 246.7 L144.4 281.8 L134.3 326.2 L145.2 326.2"/></path>
+      <path class="sv-limb" d="M152.2 246.7 L160.8 281.8 L171.7 326.2 L182.6 326.2"><animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="M152.2 246.7 L160.8 281.8 L171.7 326.2 L182.6 326.2;M146.8 251.4 L160.8 287.2 L171.7 326.2 L182.6 326.2;M146 261.5 L162.4 291.9 L173.3 326.2 L184.2 326.2;M153 220.2 L160.8 271.6 L168.6 321.6 L179.5 321.6;M159.2 226.4 L174.8 277.9 L176.4 326.2 L187.3 326.2;M153 250.6 L162.4 284.1 L172.5 326.2 L183.4 326.2;M152.2 246.7 L160.8 281.8 L171.7 326.2 L182.6 326.2"/></path>
+      <path class="sv-limb sv-body" d="M152.2 246.7 L153 196 L153.8 183.5"><animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="M152.2 246.7 L153 196 L153.8 183.5;M146.8 251.4 L150.7 199.1 L150.7 186.6;M146 261.5 L151.4 207.7 L153 194.4;M153 220.2 L160.8 164 L161.6 150.7;M159.2 226.4 L167 176.5 L168.6 164.8;M153 250.6 L155.3 200.7 L156.1 188.2;M152.2 246.7 L153 196 L153.8 183.5"/></path>
+      
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="153.8 173.4;150.7 176.5;153 184.3;161.6 140.6;168.6 154.6;156.1 178;153.8 173.4"/>
+        <circle class="sv-head" cx="0" cy="0" r="12.5"/>
+        <line class="sv-band-o" x1="-11.8" y1="-4" x2="11.8" y2="-4"/>
+        <line class="sv-band" x1="-11.8" y1="-4" x2="11.8" y2="-4"/>
+        <g transform="translate(-12 -4)">
+          <animateTransform attributeName="transform" type="rotate" additive="sum" dur="0.42s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.5;1" keySplines="0.4 0 0.6 1;0.4 0 0.6 1" values="-9;11;-9"/>
+          <path class="sv-tail-o" d="M0 0 Q-8 -3 -16 2"/><path class="sv-tail-o" d="M0 0 Q-7 3 -14 11"/>
+          <path class="sv-tail" d="M0 0 Q-8 -3 -16 2"/><path class="sv-tail" d="M0 0 Q-7 3 -14 11"/>
+          <circle class="sv-knot" cx="0" cy="0" r="2.7"/>
+        </g>
+      </g>
+      <path class="sv-limb" d="M153 196 L142.1 219.4 L147.5 240.4"><animate attributeName="d" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="M153 196 L142.1 219.4 L147.5 240.4;M150.7 199.1 L132.7 220.2 L121.8 237.3;M151.4 207.7 L131.2 199.9 L129.6 173.4;M160.8 164 L170.2 134.4 L181.1 107.8;M167 176.5 L179.5 193.6 L165.5 217;M155.3 200.7 L145.2 221.7 L150.7 242;M153 196 L142.1 219.4 L147.5 240.4"/></path>
+      
+      <g>
+        <animateTransform attributeName="transform" type="translate" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="147.5 240.4;121.8 237.3;129.6 173.4;181.1 107.8;165.5 217;150.7 242;147.5 240.4"/>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.4;0.55;0.7;0.85;1" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.6 0 0.9 0.5;0.2 0.5 0.5 1;0.4 0 0.6 1;0.4 0 0.6 1" values="170 0 0;205 0 0;192 0 0;8 0 0;205 0 0;176 0 0;170 0 0"/>
+          <line class="sv-racket-h" x1="0" y1="0" x2="0" y2="-17"/>
+          <line class="sv-racket-t" x1="0" y1="-17" x2="0" y2="-36"/>
+          <ellipse class="sv-racket" cx="0" cy="-58" rx="12" ry="19"/>
+          <path class="sv-string" d="M-6 -70V-46M0 -76V-40M6 -70V-46M-10 -62H10M-10 -54H10"/>
+        </g>
+      </g>
+      
+      <circle class="sv-ball" r="7.5" cx="176.4" cy="226.2">
+        <animate attributeName="cx" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.3;0.4;0.47;0.55;0.7;0.8;1" keySplines="0 0 1 1;0 0 1 1;0.2 0.6 0.5 1;0.2 0.6 0.5 1;0.5 0 0.9 0.6;0.3 0 0.7 1;0.3 0 0.7 1;0 0 1 1" values="176.4;184.2;183.4;187.6;197.2;189.2;279.2;339.2;176.4"/>
+        <animate attributeName="cy" dur="2.8s" repeatCount="indefinite" calcMode="spline" keyTimes="0;0.2;0.3;0.4;0.47;0.55;0.7;0.8;1" keySplines="0 0 1 1;0 0 1 1;0.2 0.6 0.5 1;0.2 0.6 0.5 1;0.5 0 0.9 0.6;0.3 0 0.7 1;0.3 0 0.7 1;0 0 1 1" values="226.2;176.3;159.9;109.5;10.4;50.4;66.4;96.4;226.2"/>
+        <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.79;0.8;1" values="1;1;0;0"/>
+      </circle>
+      <circle class="sv-ring" cx="189.2" cy="50.4" r="4" opacity="0">
+        <animate attributeName="r" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.549;0.55;0.64;1" values="4;4;4;26;26"/>
+        <animate attributeName="opacity" dur="2.8s" repeatCount="indefinite" keyTimes="0;0.549;0.55;0.64;1" values="0;0;0.85;0;0"/>
+      </circle>
+    </svg>
       <div class="loading-stage" id="loading-stage">Uploading</div>
       <div class="loading-text" id="loading-text"></div>
       <div class="loading-progress"><div class="loading-bar" id="loading-bar"></div></div>
