@@ -538,6 +538,22 @@ section[id] { scroll-margin-top: 56px; }
   .results-actions .btn { flex: 1 1 auto; }
 }
 
+/* ── Intro ── */
+.splash {
+  position: fixed; inset: 0; z-index: 400; display: none; place-items: center; cursor: pointer;
+  background: var(--paper); transition: opacity 0.55s var(--ease), visibility 0.55s;
+}
+html.splash-on .splash { display: grid; }
+html.splash-on, html.splash-on body { overflow: hidden; }
+.splash.out { opacity: 0; visibility: hidden; }
+.splash-inner { text-align: center; padding: 24px; }
+.splash-fig .loading-serve { width: min(300px, 64vw); margin: 0 auto; }
+.splash-brand { font-family: var(--font-display); font-size: clamp(34px, 5vw, 48px); letter-spacing: -0.01em; line-height: 1; margin-top: 8px; opacity: 0; animation: fade 0.7s var(--ease) 0.5s forwards; }
+.splash-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ink-3); margin-top: 14px; opacity: 0; animation: fade 0.7s var(--ease) 0.8s forwards; }
+.splash-skip { font-size: 12px; color: var(--ink-3); margin-top: 34px; opacity: 0; animation: fade 0.7s var(--ease) 1.2s forwards; }
+/* hold the hero's own entrance until the intro is done */
+html.splash-on .draw, html.splash-on .pop, html.splash-on .ball-float { animation-play-state: paused; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-delay: 0s !important; transition-duration: 0.001ms !important; }

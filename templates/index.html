@@ -14,10 +14,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/static/css/style.css?v=4" />
+  <link rel="stylesheet" href="/static/css/style.css?v=5" />
+  <script>
+    /* Intro plays once per browser tab session, and never with reduced motion. A timeout guarantees it can never trap the page. */
+    (function () {
+      try {
+        if (!sessionStorage.getItem("sa-intro") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          var h = document.documentElement;
+          h.classList.add("splash-on");
+          setTimeout(function () { h.classList.remove("splash-on"); }, 6000);
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" defer></script>
-  <script src="/static/js/main.js?v=4" defer></script>
+  <script src="/static/js/main.js?v=5" defer></script>
 </head>
 
 <body>
@@ -582,6 +594,16 @@
       <div class="loading-text" id="loading-text"></div>
       <div class="loading-progress"><div class="loading-bar" id="loading-bar"></div></div>
       <div class="loading-pct" id="loading-pct">0%</div>
+    </div>
+  </div>
+
+  <!-- ── Intro ── -->
+  <div class="splash" id="splash" aria-hidden="true">
+    <div class="splash-inner">
+      <div class="splash-fig" id="splash-fig"></div>
+      <div class="splash-brand">Serve Analyzer</div>
+      <div class="splash-tag">The anatomy of your serve</div>
+      <div class="splash-skip">Click to skip</div>
     </div>
   </div>
 

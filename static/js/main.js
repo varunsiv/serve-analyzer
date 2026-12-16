@@ -50,6 +50,38 @@
     document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
   }
 
+  // ── Intro: one quick serve on the first visit of a session ──
+  (function intro() {
+    const root = document.documentElement;
+    const splash = $("splash");
+    if (!splash || !root.classList.contains("splash-on")) return;
+    const source = document.querySelector(".loading-overlay .loading-serve");
+    if (!source) { root.classList.remove("splash-on"); return; }
+
+    const fig = source.cloneNode(true);
+    fig.classList.add("splash-serve");
+    // One quicker pass of the serve that ends on the ready pose, instead of looping.
+    fig.querySelectorAll('[dur="2.8s"]').forEach((el) => {
+      el.setAttribute("dur", "1.8s");
+      el.setAttribute("repeatCount", "1");
+      el.setAttribute("fill", "freeze");
+    });
+    $("splash-fig").appendChild(fig);
+    if (fig.setCurrentTime) fig.setCurrentTime(0);
+    try { sessionStorage.setItem("sa-intro", "1"); } catch (_) { /* private mode */ }
+
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      splash.classList.add("out");
+      setTimeout(() => root.classList.remove("splash-on"), 600);
+    };
+    splash.addEventListener("click", finish);
+    window.addEventListener("keydown", finish, { once: true });
+    setTimeout(finish, 2300);
+  })();
+
   // ── File selection ──
   dropZone.addEventListener("click", () => fileInput.click());
   ["dragenter", "dragover"].forEach((t) => dropZone.addEventListener(t, (e) => {
